@@ -13,13 +13,17 @@
 
 ---
 
-## Cara Pakai Playbook Ini (3 Langkah Berulang untuk Setiap Task)
+## Cara Pakai Playbook Ini (4 Langkah Berulang untuk Setiap Task)
 
-Setiap kali mau mengerjakan 1 Task ID dari [`task-backlog.md`](./task-backlog.md), kamu cukup melakukan **3 langkah** di bawah tanpa perlu mengarang prompt dari nol:
+Setiap kali mau mengerjakan 1 Task ID dari [`task-backlog.md`](./task-backlog.md), kamu cukup melakukan **4 langkah** di bawah tanpa perlu mengarang prompt dari nol:
 
 1. **Siapkan Branch** (untuk `CORE-TSK-01`: commit dokumentasi awal di `main` dulu, lalu mulai `CORE-TSK-02` buat branch kerja dari `dev` via Terminal/CMD atau GitHub Desktop) → lalu **Copas `Prompt Kerjakan`**.
-2. Setelah AI selesai menulis kode → **Copas `Prompt Verify & Cek Browser Otomatis`** *(AI otomatis menjalankan Pest Test pada SQLite `:memory:`, Pint, `vue-tsc`, build, audit Design System, serta inspeksi browser otomatis jika memakai Browser Subagent IDE — atau menampilkan checklist URL bila dijalankan dari terminal tanpa browser agent — lalu mencentang `[x]` & mengisi Engineering Evidence Register)*.
-3. **Commit** dengan judul commit baku yang sudah disediakan → gabungkan ke `dev` & hapus branch kerja.
+2. Setelah AI selesai menulis kode → **Copas `Prompt Verify & Cek Browser Otomatis`** *(AI otomatis menjalankan Pest Test pada SQLite `:memory:`, Pint, `vue-tsc`, build, audit Design System, serta inspeksi browser otomatis jika memakai Browser Subagent IDE — atau menampilkan checklist URL bila dijalankan dari terminal tanpa browser agent)*.
+3. **Senior Developer Review *(Gerbang Kualitas Sebelum Merge)*** → **Copas `Prompt Senior Review` di bawah** *(AI meluncurkan subagent reviewer ber-konteks bersih atau jalankan di tab chat baru mengacu [`senior-review-guide.md`](./senior-review-guide.md); pastikan Verdict `APPROVED` tanpa `BLOCKER`/`MAJOR`, lalu centang `[x]` & isi Engineering Evidence Register di `task-backlog.md`)*.
+   ```text
+   Jalankan Senior Review untuk {TASK_ID} pada branch ini menggunakan skill .agents/skills/senior-code-reviewer/SKILL.md dan docs/05-development/senior-review-guide.md melalui subagent reviewer ber-konteks terpisah (jangan ubah kode sebelum laporan review keluar).
+   ```
+4. **Commit** dengan judul commit baku yang sudah disediakan → gabungkan ke `dev` & hapus branch kerja.
 
 ---
 

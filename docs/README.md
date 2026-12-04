@@ -68,9 +68,10 @@ Seluruh pengembangan kode program **wajib mengacu pada dokumentasi ini**. Apabil
 17. [`05-development/local-setup-and-https-guide.md`](./05-development/local-setup-and-https-guide.md) — Panduan install Laravel di folder existing, paket Composer/NPM, akun demo, uji GPS/QR HP via HTTPS, & bukti Bab IV.
 18. [`05-development/task-backlog.md`](./05-development/task-backlog.md) — Checklist task implementasi konkret per modul lengkap dengan halaman Vue & pengujian.
 19. [`05-development/verification-and-testing-guide.md`](./05-development/verification-and-testing-guide.md) — Panduan verifikasi 4 gerbang, audit Design System, perintah test terminal, dan cek browser setelah selesai 1 task.
-20. [`05-development/git-workflow-guide.md`](./05-development/git-workflow-guide.md) — Panduan langkah demi langkah Git (`1 Task = 1 Branch`, Conventional Commits, merge ke `dev`/`main`, & recovery cheatsheet).
-21. [`05-development/prompt-guide.md`](./05-development/prompt-guide.md) — Panduan & template prompt umum serta perubahan fitur.
-22. [`05-development/task-prompts-playbook.md`](./05-development/task-prompts-playbook.md) — **Playbook Prompt Siap Copas untuk 31 Task** (mulai kerjakan, verifikasi + cek browser otomatis, hingga judul commit baku).
+20. [`05-development/senior-review-guide.md`](./05-development/senior-review-guide.md) — Panduan **Senior Developer Code Review & Adversarial QA** (6 pilar audit, mekanisme subagent *fresh context*, & format verdict `APPROVED`/`CHANGES REQUESTED`).
+21. [`05-development/git-workflow-guide.md`](./05-development/git-workflow-guide.md) — Panduan langkah demi langkah Git (`1 Task = 1 Branch`, Conventional Commits, merge ke `dev`/`main`, & recovery cheatsheet).
+22. [`05-development/prompt-guide.md`](./05-development/prompt-guide.md) — Panduan & template prompt umum serta perubahan fitur.
+23. [`05-development/task-prompts-playbook.md`](./05-development/task-prompts-playbook.md) — **Playbook Prompt Siap Copas untuk 31 Task** (mulai kerjakan, verifikasi + cek browser otomatis, senior review, hingga judul commit baku).
 
 ### Tahap C — Spesifikasi Per Modul Bisnis (`06-modules/`)
 Setiap modul di `06-modules/{nama-modul}/` memiliki urutan baca standar:
