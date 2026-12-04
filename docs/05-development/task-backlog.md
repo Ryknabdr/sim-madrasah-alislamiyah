@@ -100,7 +100,7 @@ Dokumen ini memecah pengerjaan **SIM Madrasah Terintegrasi (MA Al-Islamiyah Dana
 
 > **Out-of-Scope Guardrail**: Pada Fase 0 dilarang membuat tabel bisnis `students`, `daily_attendances`, `student_bills`, atau `public_posts`.
 
-- [ ] **`CORE-TSK-01` — Inisialisasi Proyek & Modular Skeleton** *(Size: S | Prereq: — | Guide: [`local-setup-and-https-guide.md`](./local-setup-and-https-guide.md))*
+- [x] **`CORE-TSK-01` — Inisialisasi Proyek & Modular Skeleton** *(Size: S | Prereq: — | Guide: [`local-setup-and-https-guide.md`](./local-setup-and-https-guide.md))*
   - **Objective**: Menyiapkan host Laravel 11/12 + Inertia Vue 3 + TypeScript + Tailwind CSS v4 + Wayfinder + Pest PHP + Pint dalam struktur modular tanpa menimpa `AGENTS.md`, `docs/`, `.agents/`, maupun `public/images/logo-madrasah.png`.
   - **Deliverables**: Commit awal Git dokumen pada branch `main`, konfigurasi `config/app.php` (`timezone => 'Asia/Jakarta'`), `phpunit.xml` (`sqlite :memory:`), `pint.json`, `eslint.config.js`, paket Composer/NPM termasuk `@fontsource/plus-jakarta-sans`, folder `app/Core/`, `app/Modules/{Academic,Attendance,Finance,PublicWebsite}`, `routes/{academic,attendance,finance,public}.php` (termuat di `routes/web.php`), `resources/js/types/{index.ts,modules/}`.
   - **Validation Gate**: `php artisan about` menampilkan timezone `Asia/Jakarta`; `php artisan test`, `./vendor/bin/pint --test`, dan `npx vue-tsc --noEmit` berjalan bersih tanpa error.
@@ -289,7 +289,7 @@ Dokumen ini memecah pengerjaan **SIM Madrasah Terintegrasi (MA Al-Islamiyah Dana
 
 | Task ID | Branch / Commit | Pest Tests Passed | Lint / Pint / `vue-tsc` | Verdict | Catatan / Tanggal Selesai |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| `CORE-TSK-01` | — | — | — | `PENDING` | — |
+| `CORE-TSK-01` | `main` (ready to commit) | `2 passed (12 assertions)` | `Lint 0 / Pint pass / vue-tsc 0 / Build OK` | `PASS` | `2026-12-04` — Laravel 12.75.0, Inertia v3, TW v4, Wayfinder, Spatie v8.5.2, Asia/Jakarta, Browser OK (1440px & 390px) |
 | `ACD-TSK-01` | — | — | — | `PENDING` | — |
 | `ATT-TSK-01` | — | — | — | `PENDING` | — |
 | `FIN-TSK-01` | — | — | — | `PENDING` | — |
