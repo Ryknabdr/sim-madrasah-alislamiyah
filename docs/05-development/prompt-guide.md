@@ -5,7 +5,7 @@
 - **Document Title**: Prompt Library & Standard Workflow Guide
 - **Document ID**: `dev-prompt-guide`
 - **Archetype**: `Guideline`
-- **Version**: `2.0.0`
+- **Version**: `2.1.0`
 - **Status**: `Ready for Development`
 - **Official Owner**: `Tim Proyek Mitra MA Al-Islamiyah Danawarih`
 - **Applies To**: `Developer & AI Coding Assistant`
@@ -15,7 +15,7 @@
 
 ## 1. Purpose
 
-Menyediakan template prompt standar. Untuk **prompt siap copas per Task ID tanpa perlu mengisi placeholder manual** (lengkap dengan perintah cek otomatis di browser & judul commit-nya), buka langsung **[`task-prompts-playbook.md`](./task-prompts-playbook.md)**.
+Menyediakan template prompt standar selaras alur **4 Tahap** (**Readiness Review → Implementation → Self-Validation & Browser → Senior Review & Handoff**). Untuk **prompt siap copas per Task ID tanpa perlu mengisi placeholder manual**, buka **[`task-prompts-playbook.md`](./task-prompts-playbook.md)**, dan untuk template **Readiness** serta **Senior Review** lihat **[`senior-review-guide.md`](./senior-review-guide.md)**.
 
 ---
 
@@ -48,17 +48,12 @@ Sekarang kerjakan {TASK_ID} ({NAMA_TASK}) dari docs/05-development/task-backlog.
 
 ---
 
-### Template 2 — Audit & Code Review Setelah Selesai 1 Task / 1 Modul
+### Template 2 — Audit & Senior Code Review Setelah Selesai 1 Task (`Tahap 4`)
 
-> Panduan checklist dan perintah audit rinci tersedia pada [`verification-and-testing-guide.md`](./verification-and-testing-guide.md).
+> Gunakan prompt lengkap **Tahap 1 (Readiness)** dan **Tahap 4 (Senior Review & Handoff)** berformat `Context / Task / Constraints` pada **[`senior-review-guide.md`](./senior-review-guide.md)**, serta checklist 4 gerbang pada [`verification-and-testing-guide.md`](./verification-and-testing-guide.md).
 
 ```text
-Lakukan review terhadap implementasi modul {NAMA_MODUL} (atau {TASK_ID}) dibandingkan dokumentasi resmi dan docs/05-development/verification-and-testing-guide.md:
-1. Apakah seluruh kolom tabel, unique index (seperti anti-absen ganda / anti-duplikasi tagihan), dan Backed Enum sudah sesuai implementation-spec.md & domain-model.md?
-2. Apakah modul lain hanya membaca data melalui AcademicReadContract tanpa query tulis langsung ke tabel modul ini?
-3. Apakah seluruh route terproteksi middleware & Policy (uji HTTP 403 untuk role non-berhak) dan aksi sensitif menulis AuditLog dalam DB::transaction()?
-4. Apakah halaman Vue bebas dari window.confirm()/alert(), bebas inline TypeScript domain interface, dan memakai ActionMenu kebab + ConfirmDialog + Toast flash?
-5. Jalankan php artisan test dan vue-tsc --noEmit, lalu laporkan hasil pastinya.
+Jalankan Senior Review untuk {TASK_ID} pada branch ini menggunakan skill .agents/skills/senior-code-reviewer/SKILL.md dan docs/05-development/senior-review-guide.md melalui subagent reviewer ber-konteks terpisah (Read-Only audit — jangan ubah kode sebelum laporan review keluar).
 ```
 
 ---
