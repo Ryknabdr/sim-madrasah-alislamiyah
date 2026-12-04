@@ -42,7 +42,10 @@ Selesai Coding 1 Task ID
 [Gerbang 4] Cek Manual di Browser (Desktop & Mobile 390px vs UI Mockup)
    │
    ▼
-Lolos Semua? ──► Centang [x] & isi Engineering Evidence Register di task-backlog.md!
+[Gerbang 5] Senior Dev Code Review (Fresh Context — lihat senior-review-guide.md)
+   │
+   ▼
+Verdict APPROVED? ──► Centang [x] & isi Engineering Evidence Register di task-backlog.md!
 ```
 
 ---
