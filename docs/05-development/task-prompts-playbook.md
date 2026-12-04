@@ -13,17 +13,19 @@
 
 ---
 
-## Cara Pakai Playbook Ini (4 Langkah Berulang untuk Setiap Task)
+## Cara Pakai Playbook Ini (Alur 4 Tahap per Task)
 
-Setiap kali mau mengerjakan 1 Task ID dari [`task-backlog.md`](./task-backlog.md), kamu cukup melakukan **4 langkah** di bawah tanpa perlu mengarang prompt dari nol:
+Setiap kali mau mengerjakan 1 Task ID dari [`task-backlog.md`](./task-backlog.md), ikuti alur **4 tahap** di bawah tanpa perlu mengarang prompt dari nol:
 
-1. **Siapkan Branch** (untuk `CORE-TSK-01`: commit dokumentasi awal di `main` dulu, lalu mulai `CORE-TSK-02` buat branch kerja dari `dev` via Terminal/CMD atau GitHub Desktop) → lalu **Copas `Prompt Kerjakan`**.
-2. Setelah AI selesai menulis kode → **Copas `Prompt Verify & Cek Browser Otomatis`** *(AI otomatis menjalankan Pest Test pada SQLite `:memory:`, Pint, `vue-tsc`, build, audit Design System, serta inspeksi browser otomatis jika memakai Browser Subagent IDE — atau menampilkan checklist URL bila dijalankan dari terminal tanpa browser agent)*.
-3. **Senior Developer Review *(Gerbang Kualitas Sebelum Merge)*** → **Copas `Prompt Senior Review` di bawah** *(AI meluncurkan subagent reviewer ber-konteks bersih atau jalankan di tab chat baru mengacu [`senior-review-guide.md`](./senior-review-guide.md); pastikan Verdict `APPROVED` tanpa `BLOCKER`/`MAJOR`, lalu centang `[x]` & isi Engineering Evidence Register di `task-backlog.md`)*.
+1. **Siapkan Branch & Readiness Review *(Disarankan untuk Task Size `M` / `L`)***:
+   - Mulai `CORE-TSK-02` dan seterusnya, buat branch kerja baru dari `dev` via Terminal/CMD atau GitHub Desktop.
+   - *(Opsional untuk Size `S`, disarankan untuk Size `M` / `L`)*: jalankan **Template Tahap 1 — Readiness Review (`Read-Only`)** dari [`senior-review-guide.md`](./senior-review-guide.md) sebelum ngoding.
+2. **Tahap 2 — Implementation**: **Copas `Prompt Kerjakan`** task terkait di bawah ini (pastikan Pint/formatter ikut dijalankan).
+3. **Tahap 3 — Self-Validation & Browser Check**: **Copas `Prompt Verify & Cek Browser Otomatis`** *(AI menjalankan Pest Test SQLite `:memory:`, Pint `--test`, `vue-tsc`, `lint`, `build`, audit Design System, serta cek browser `1440px`/`390px` — tanpa memanipulasi rule linter/test)*.
+4. **Tahap 4 — Senior Review & Handoff *(Wajib Sebelum Commit Final / Merge)***: **Copas prompt di bawah** *(AI meluncurkan subagent reviewer ber-konteks bersih atau jalankan Cara B di tab chat baru mengacu [`senior-review-guide.md`](./senior-review-guide.md); pastikan Evidence Tier minimal `Tier 2`/`Tier 3` dan Verdict `APPROVED` tanpa `BLOCKER`/`MAJOR`, baru centang `[x]` & isi Engineering Evidence Register di `task-backlog.md`, lalu commit dengan `Commit Baku` dan merge ke `dev`)*.
    ```text
    Jalankan Senior Review untuk {TASK_ID} pada branch ini menggunakan skill .agents/skills/senior-code-reviewer/SKILL.md dan docs/05-development/senior-review-guide.md melalui subagent reviewer ber-konteks terpisah (jangan ubah kode sebelum laporan review keluar).
    ```
-4. **Commit** dengan judul commit baku yang sudah disediakan → gabungkan ke `dev` & hapus branch kerja.
 
 ---
 
