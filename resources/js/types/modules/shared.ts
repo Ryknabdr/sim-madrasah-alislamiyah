@@ -1,10 +1,4 @@
-export type InternalRole =
-    | 'admin'
-    | 'tu'
-    | 'headmaster'
-    | 'treasurer'
-    | 'teacher'
-    | 'student';
+export type InternalRole = 'admin' | 'tu' | 'headmaster' | 'treasurer' | 'teacher' | 'student';
 
 export interface AuthUser {
     id: number;
