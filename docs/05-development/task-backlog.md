@@ -289,7 +289,7 @@ Dokumen ini memecah pengerjaan **SIM Madrasah Terintegrasi (MA Al-Islamiyah Dana
 
 | Task ID | Branch / Commit | Pest Tests Passed | Lint / Pint / `vue-tsc` | Verdict | Catatan / Tanggal Selesai |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| `CORE-TSK-01` | `main` (ready to commit) | `2 passed (12 assertions)` | `Lint 0 / Pint pass / vue-tsc 0 / Build OK` | `PASS` | `2026-12-04` — Laravel 12.75.0, Inertia v3, TW v4, Wayfinder, Spatie v8.5.2, Asia/Jakarta, Browser OK (1440px & 390px) |
+| `CORE-TSK-01` | `main` (`4b6eeb4`) + hygiene | `2 passed (12 assertions)` | `Lint 0 / Pint pass / vue-tsc 0 / Build OK` | `PASS` | `2026-12-04` — Laravel 12.75.0, Inertia v3, TW v4, Wayfinder, Spatie v8.5.2, Asia/Jakarta, Browser OK (1440px & 390px) |
 | `ACD-TSK-01` | — | — | — | `PENDING` | — |
 | `ATT-TSK-01` | — | — | — | `PENDING` | — |
 | `FIN-TSK-01` | — | — | — | `PENDING` | — |
