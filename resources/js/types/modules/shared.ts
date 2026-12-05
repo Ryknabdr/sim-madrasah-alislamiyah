@@ -1,12 +1,21 @@
 export type InternalRole = 'admin' | 'tu' | 'headmaster' | 'treasurer' | 'teacher' | 'student';
 
+export const INTERNAL_ROLE_LABELS: Record<InternalRole, string> = {
+    admin: 'Admin',
+    tu: 'Tata Usaha',
+    headmaster: 'Kepala Madrasah',
+    treasurer: 'Bendahara',
+    teacher: 'Guru',
+    student: 'Siswa / Wali',
+};
+
 export interface AuthUser {
     id: number;
     name: string;
     username: string | null;
     email: string;
     phone: string | null;
-    role: InternalRole;
+    role: InternalRole | null;
     initials: string;
 }
 
@@ -18,6 +27,7 @@ export interface FlashMessages {
 }
 
 export interface SharedPageProps {
+    [key: string]: unknown;
     auth: {
         user: AuthUser | null;
         role: InternalRole | null;
@@ -35,4 +45,20 @@ export interface SharedPageProps {
         name: string;
         semester: 'ganjil' | 'genap';
     } | null;
+}
+
+export interface LoginFormData {
+    identifier: string;
+    password: string;
+    remember: boolean;
+}
+
+export interface PasswordResetRequestFormData {
+    identifier: string;
+    note: string;
+}
+
+export interface ForbiddenPageProps {
+    status: number;
+    message: string;
 }

@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
+import AuthButton from '@/components/auth/AuthButton.vue';
+import AuthLogo from '@/components/auth/AuthLogo.vue';
+import { login } from '@/routes';
 
 defineProps<{
     appName: string;
@@ -13,11 +16,7 @@ defineProps<{
     <div class="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4 py-10">
         <div class="w-full max-w-xl rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
             <div class="flex items-center gap-4">
-                <img
-                    src="/images/logo-madrasah.png"
-                    alt="Logo MA Al-Islamiyah Danawarih"
-                    class="h-14 w-14 shrink-0 rounded-xl border border-emerald-100 bg-emerald-50 object-contain p-1.5"
-                />
+                <AuthLogo size="lg" />
                 <div>
                     <p class="text-xs font-semibold tracking-wider text-emerald-700 uppercase">
                         Single-School Modular Monolith
@@ -42,8 +41,12 @@ defineProps<{
                 </div>
                 <div>
                     <span class="font-semibold text-slate-800">Status Fase:</span>
-                    CORE-TSK-01 Siap
+                    CORE-TSK-02 Siap
                 </div>
+            </div>
+
+            <div class="mt-6 flex justify-end">
+                <AuthButton :href="login.url()"> Portal Login </AuthButton>
             </div>
         </div>
     </div>
