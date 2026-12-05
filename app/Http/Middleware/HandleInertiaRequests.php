@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Core\Settings\SchoolSettingService;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -44,13 +45,8 @@ class HandleInertiaRequests extends Middleware
                 'warning' => fn (): mixed => $request->session()->get('warning'),
                 'info' => fn (): mixed => $request->session()->get('info'),
             ],
-            // Phase 0 safe defaults; CORE-TSK-03 and ACD-TSK-07 wire DB-backed settings and active period.
-            'school' => [
-                'name' => 'MA Al-Islamiyah Danawarih',
-                'npsn' => '20364512',
-                'checkInTime' => '07:00',
-                'checkOutTime' => '14:00',
-            ],
+            // Phase 0 activePeriod fallback remains null until ACD-TSK-07 adds academic_years.
+            'school' => fn (): array => app(SchoolSettingService::class)->getInertiaSchoolProps(),
             'activePeriod' => null,
         ];
     }

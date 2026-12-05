@@ -62,3 +62,20 @@ export interface ForbiddenPageProps {
     status: number;
     message: string;
 }
+
+export type AuditModuleName = 'core' | 'academic' | 'attendance' | 'finance' | 'public';
+
+export interface AuditLogEntry {
+    id: number;
+    user_id: number | null;
+    module: AuditModuleName;
+    action: string;
+    target_type: string;
+    target_id: number | null;
+    old_values: Record<string, unknown> | null;
+    new_values: Record<string, unknown> | null;
+    reason: string | null;
+    ip_address: string | null;
+    created_at: string;
+    user?: Pick<AuthUser, 'id' | 'name'> | null;
+}

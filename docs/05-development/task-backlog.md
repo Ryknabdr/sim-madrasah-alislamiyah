@@ -110,7 +110,7 @@ Dokumen ini memecah pengerjaan **SIM Madrasah Terintegrasi (MA Al-Islamiyah Dana
   - **Deliverables**: Paket `spatie/laravel-permission`, migration `users` (`username` disiapkan menampung `NIP`/`NISN`) + `password_reset_requests`, `RolePermissionSeeder` (`6` roles & granular permissions), `LoginController` (mencocokkan `users.email` atau `users.username` + rate limiting + cek `is_active`, tanpa menyentuh tabel modul Akademik), `PasswordResetRequestController`, `HandleInertiaRequests` (`auth.user`, `auth.role`, `auth.permissions`, `flash`), `pages/Auth/Login.vue`, `pages/Auth/Forbidden.vue`, `tests/Feature/Core/AuthRbacTest.php`.
   - **Validation Gate**: User login diarahkan ke dashboard; akun nonaktif gagal login; rute lintas peran membalas `HTTP 403`; semua test `AuthRbacTest` pass.
 
-- [ ] **`CORE-TSK-03` — Shared Infrastructure (`settings`, `audit_logs`, `media`)** *(Size: S | Prereq: `CORE-TSK-02`)*
+- [x] **`CORE-TSK-03` — Shared Infrastructure (`settings`, `audit_logs`, `media`)** *(Size: S | Prereq: `CORE-TSK-02`)*
   - **Objective**: Menyediakan penyimpanan konfigurasi sekolah terpusat, pencatatan jejak audit atomik, dan utilitas upload file lokal.
   - **Deliverables**: Migrations `school_settings` & `audit_logs`, Models `SchoolSetting` & `AuditLog`, `Core/Audit/AuditLogger.php`, `Core/Settings/SchoolSettingService.php`, `Core/Media/LocalMediaStorageService.php`.
   - **Validation Gate**: Unit test `AuditLogger` dan `SchoolSettingService` (set/get default koordinat, radius `100`, jam `07:00`/`14:00`) pass 100%.
@@ -291,6 +291,7 @@ Dokumen ini memecah pengerjaan **SIM Madrasah Terintegrasi (MA Al-Islamiyah Dana
 | :--- | :--- | :---: | :---: | :---: | :--- |
 | `CORE-TSK-01` | `main` (`4b6eeb4`) + hygiene | `2 passed (12 assertions)` | `Lint 0 / Pint pass / vue-tsc 0 / Build OK` | `PASS` | `2026-12-04` — Laravel 12.75.0, Inertia v3, TW v4, Wayfinder, Spatie v8.5.2, Asia/Jakarta, Browser OK (1440px & 390px) |
 | `CORE-TSK-02` | `feature/core-tsk-02-auth-rbac-403` | `28 passed (406 assertions)` | `Lint 0 / Pint pass / vue-tsc 0 / Build OK` | `APPROVED (Tier 3)` | `2026-12-05` — Login email/username (NIP/NISN), Spatie 6 role & 23 permissions, `active_user`, `HTTP 403 -> Auth/Forbidden.vue`, modal lupa sandi 422 throttle, Browser Chrome OK (1440px & 390px), Senior Review `APPROVED` |
+| `CORE-TSK-03` | `feature/core-tsk-03-shared-core-infra` | `56 passed (580 assertions)` | `Lint 0 / Pint pass / vue-tsc 0 / Build OK` | `APPROVED (Tier 2)` | `2026-12-05` — `school_settings` (14 key + cache `DB::afterCommit` + `SchoolSettingSeeder`), `audit_logs` (`AuditLogger` + ORM immutable + `AuditLogEntry` TS), `LocalMediaStorageService` + `public/storage`, MySQL `sim_madrasah` verified, Senior Review `APPROVED` |
 | `ACD-TSK-01` | — | — | — | `PENDING` | — |
 | `ATT-TSK-01` | — | — | — | `PENDING` | — |
 | `FIN-TSK-01` | — | — | — | `PENDING` | — |
