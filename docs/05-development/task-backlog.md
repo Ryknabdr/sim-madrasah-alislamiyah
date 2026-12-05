@@ -105,7 +105,7 @@ Dokumen ini memecah pengerjaan **SIM Madrasah Terintegrasi (MA Al-Islamiyah Dana
   - **Deliverables**: Commit awal Git dokumen pada branch `main`, konfigurasi `config/app.php` (`timezone => 'Asia/Jakarta'`), `phpunit.xml` (`sqlite :memory:`), `pint.json`, `eslint.config.js`, paket Composer/NPM termasuk `@fontsource/plus-jakarta-sans`, folder `app/Core/`, `app/Modules/{Academic,Attendance,Finance,PublicWebsite}`, `routes/{academic,attendance,finance,public}.php` (termuat di `routes/web.php`), `resources/js/types/{index.ts,modules/}`.
   - **Validation Gate**: `php artisan about` menampilkan timezone `Asia/Jakarta`; `php artisan test`, `./vendor/bin/pint --test`, dan `npx vue-tsc --noEmit` berjalan bersih tanpa error.
 
-- [ ] **`CORE-TSK-02` — Autentikasi, Spatie RBAC 6 Role, Login & Halaman `403`** *(Size: M | Prereq: `CORE-TSK-01`)*
+- [x] **`CORE-TSK-02` — Autentikasi, Spatie RBAC 6 Role, Login & Halaman `403`** *(Size: M | Prereq: `CORE-TSK-01`)*
   - **Objective**: Mengaktifkan autentikasi aman dan penegakan 6 peran internal (`admin`, `tu`, `headmaster`, `treasurer`, `teacher`, `student`).
   - **Deliverables**: Paket `spatie/laravel-permission`, migration `users` (`username` disiapkan menampung `NIP`/`NISN`) + `password_reset_requests`, `RolePermissionSeeder` (`6` roles & granular permissions), `LoginController` (mencocokkan `users.email` atau `users.username` + rate limiting + cek `is_active`, tanpa menyentuh tabel modul Akademik), `PasswordResetRequestController`, `HandleInertiaRequests` (`auth.user`, `auth.role`, `auth.permissions`, `flash`), `pages/Auth/Login.vue`, `pages/Auth/Forbidden.vue`, `tests/Feature/Core/AuthRbacTest.php`.
   - **Validation Gate**: User login diarahkan ke dashboard; akun nonaktif gagal login; rute lintas peran membalas `HTTP 403`; semua test `AuthRbacTest` pass.
@@ -290,6 +290,7 @@ Dokumen ini memecah pengerjaan **SIM Madrasah Terintegrasi (MA Al-Islamiyah Dana
 | Task ID | Branch / Commit | Pest Tests Passed | Lint / Pint / `vue-tsc` | Verdict | Catatan / Tanggal Selesai |
 | :--- | :--- | :---: | :---: | :---: | :--- |
 | `CORE-TSK-01` | `main` (`4b6eeb4`) + hygiene | `2 passed (12 assertions)` | `Lint 0 / Pint pass / vue-tsc 0 / Build OK` | `PASS` | `2026-12-04` — Laravel 12.75.0, Inertia v3, TW v4, Wayfinder, Spatie v8.5.2, Asia/Jakarta, Browser OK (1440px & 390px) |
+| `CORE-TSK-02` | `feature/core-tsk-02-auth-rbac-403` | `28 passed (406 assertions)` | `Lint 0 / Pint pass / vue-tsc 0 / Build OK` | `APPROVED (Tier 3)` | `2026-12-05` — Login email/username (NIP/NISN), Spatie 6 role & 23 permissions, `active_user`, `HTTP 403 -> Auth/Forbidden.vue`, modal lupa sandi 422 throttle, Browser Chrome OK (1440px & 390px), Senior Review `APPROVED` |
 | `ACD-TSK-01` | — | — | — | `PENDING` | — |
 | `ATT-TSK-01` | — | — | — | `PENDING` | — |
 | `FIN-TSK-01` | — | — | — | `PENDING` | — |
