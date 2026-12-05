@@ -3,9 +3,12 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Core\Audit\Models\AuditLog;
+use App\Core\Settings\Models\SchoolSetting;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
@@ -130,5 +133,21 @@ class User extends Authenticatable
         }
 
         return $letters !== [] ? implode('', $letters) : 'U';
+    }
+
+    /**
+     * @return HasMany<AuditLog, $this>
+     */
+    public function auditLogs(): HasMany
+    {
+        return $this->hasMany(AuditLog::class, 'user_id');
+    }
+
+    /**
+     * @return HasMany<SchoolSetting, $this>
+     */
+    public function updatedSchoolSettings(): HasMany
+    {
+        return $this->hasMany(SchoolSetting::class, 'updated_by');
     }
 }
