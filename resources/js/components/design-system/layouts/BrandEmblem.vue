@@ -1,12 +1,35 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
+
+const props = withDefaults(
+    defineProps<{
+        size?: 'sm' | 'md' | 'lg';
+    }>(),
+    {
+        size: 'sm',
+    },
+);
 
 const imageFailed = ref(false);
+
+const boxClass = computed(() => {
+    switch (props.size) {
+        case 'lg':
+            return 'h-14 w-14 rounded-2xl p-1.5';
+        case 'md':
+            return 'h-10 w-10 rounded-xl p-1';
+        default:
+            return 'h-9 w-9 rounded-[10px] p-1';
+    }
+});
 </script>
 
 <template>
     <div
-        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-emerald-200 bg-emerald-50 p-1"
+        :class="[
+            boxClass,
+            'flex shrink-0 items-center justify-center border border-emerald-200 bg-emerald-50',
+        ]"
     >
         <img
             v-if="!imageFailed"
@@ -18,7 +41,7 @@ const imageFailed = ref(false);
         <svg
             v-else
             viewBox="0 0 24 24"
-            class="h-5 w-5 text-emerald-700"
+            class="h-full w-full text-emerald-700"
             fill="none"
             aria-hidden="true"
         >
