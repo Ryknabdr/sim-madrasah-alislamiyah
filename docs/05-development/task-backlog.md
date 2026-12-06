@@ -105,17 +105,17 @@ Dokumen ini memecah pengerjaan **SIM Madrasah Terintegrasi (MA Al-Islamiyah Dana
   - **Deliverables**: Commit awal Git dokumen pada branch `main`, konfigurasi `config/app.php` (`timezone => 'Asia/Jakarta'`), `phpunit.xml` (`sqlite :memory:`), `pint.json`, `eslint.config.js`, paket Composer/NPM termasuk `@fontsource/plus-jakarta-sans`, folder `app/Core/`, `app/Modules/{Academic,Attendance,Finance,PublicWebsite}`, `routes/{academic,attendance,finance,public}.php` (termuat di `routes/web.php`), `resources/js/types/{index.ts,modules/}`.
   - **Validation Gate**: `php artisan about` menampilkan timezone `Asia/Jakarta`; `php artisan test`, `./vendor/bin/pint --test`, dan `npx vue-tsc --noEmit` berjalan bersih tanpa error.
 
-- [ ] **`CORE-TSK-02` — Autentikasi, Spatie RBAC 6 Role, Login & Halaman `403`** *(Size: M | Prereq: `CORE-TSK-01`)*
+- [x] **`CORE-TSK-02` — Autentikasi, Spatie RBAC 6 Role, Login & Halaman `403`** *(Size: M | Prereq: `CORE-TSK-01`)*
   - **Objective**: Mengaktifkan autentikasi aman dan penegakan 6 peran internal (`admin`, `tu`, `headmaster`, `treasurer`, `teacher`, `student`).
   - **Deliverables**: Paket `spatie/laravel-permission`, migration `users` (`username` disiapkan menampung `NIP`/`NISN`) + `password_reset_requests`, `RolePermissionSeeder` (`6` roles & granular permissions), `LoginController` (mencocokkan `users.email` atau `users.username` + rate limiting + cek `is_active`, tanpa menyentuh tabel modul Akademik), `PasswordResetRequestController`, `HandleInertiaRequests` (`auth.user`, `auth.role`, `auth.permissions`, `flash`), `pages/Auth/Login.vue`, `pages/Auth/Forbidden.vue`, `tests/Feature/Core/AuthRbacTest.php`.
   - **Validation Gate**: User login diarahkan ke dashboard; akun nonaktif gagal login; rute lintas peran membalas `HTTP 403`; semua test `AuthRbacTest` pass.
 
-- [ ] **`CORE-TSK-03` — Shared Infrastructure (`settings`, `audit_logs`, `media`)** *(Size: S | Prereq: `CORE-TSK-02`)*
+- [x] **`CORE-TSK-03` — Shared Infrastructure (`settings`, `audit_logs`, `media`)** *(Size: S | Prereq: `CORE-TSK-02`)*
   - **Objective**: Menyediakan penyimpanan konfigurasi sekolah terpusat, pencatatan jejak audit atomik, dan utilitas upload file lokal.
   - **Deliverables**: Migrations `school_settings` & `audit_logs`, Models `SchoolSetting` & `AuditLog`, `Core/Audit/AuditLogger.php`, `Core/Settings/SchoolSettingService.php`, `Core/Media/LocalMediaStorageService.php`.
   - **Validation Gate**: Unit test `AuditLogger` dan `SchoolSettingService` (set/get default koordinat, radius `100`, jam `07:00`/`14:00`) pass 100%.
 
-- [ ] **`CORE-TSK-04` — Design System Lite (`UI_Mockup_SIM_Madrasah`)** *(Size: M | Prereq: `CORE-TSK-01`)*
+- [x] **`CORE-TSK-04` — Design System Lite (`UI_Mockup_SIM_Madrasah`)** *(Size: M | Prereq: `CORE-TSK-01`)*
   - **Objective**: Menyediakan satu pintu komponen UI standar selaras `design-system.md` dan `UI_Mockup_SIM_Madrasah`.
   - **Deliverables**: Import `@fontsource/plus-jakarta-sans` & tokens di `resources/css/app.css`, `primitives/*` (`AppButton`, `AppInput`, `AppTextarea`, `AppSelect`, `AppLabel`, `AppInputError`, `AppBadge`, `AppCard`, `AppModal`, `AppAlert`, `AppPagination`, `AppToast`), `composites/*` (`ActionMenu` kebab `⋮` `<Teleport>`, `DetailList`, `ConfirmDialog`, `DataTable`, `StatusBadge`, `TabBar`, `KpiCard`, `EmptyState`), `layouts/{AppLayout.vue,PublicLayout.vue}` (lengkap mobile drawer, emblem SVG madrasah fallback, & watcher `AppToast` flash).
   - **Validation Gate**: `npx vue-tsc --noEmit` & `npm run build` 0 errors; tidak ada `window.confirm`/`alert`/`prompt`; layout responsif teruji di `1440px` & `390px`.
@@ -290,6 +290,9 @@ Dokumen ini memecah pengerjaan **SIM Madrasah Terintegrasi (MA Al-Islamiyah Dana
 | Task ID | Branch / Commit | Pest Tests Passed | Lint / Pint / `vue-tsc` | Verdict | Catatan / Tanggal Selesai |
 | :--- | :--- | :---: | :---: | :---: | :--- |
 | `CORE-TSK-01` | `main` (`4b6eeb4`) + hygiene | `2 passed (12 assertions)` | `Lint 0 / Pint pass / vue-tsc 0 / Build OK` | `PASS` | `2026-12-04` — Laravel 12.75.0, Inertia v3, TW v4, Wayfinder, Spatie v8.5.2, Asia/Jakarta, Browser OK (1440px & 390px) |
+| `CORE-TSK-02` | `feature/core-tsk-02-auth-rbac-403` | `28 passed (406 assertions)` | `Lint 0 / Pint pass / vue-tsc 0 / Build OK` | `APPROVED (Tier 3)` | `2026-12-05` — Login email/username (NIP/NISN), Spatie 6 role & 23 permissions, `active_user`, `HTTP 403 -> Auth/Forbidden.vue`, modal lupa sandi 422 throttle, Browser Chrome OK (1440px & 390px), Senior Review `APPROVED` |
+| `CORE-TSK-03` | `feature/core-tsk-03-shared-core-infra` | `56 passed (580 assertions)` | `Lint 0 / Pint pass / vue-tsc 0 / Build OK` | `APPROVED (Tier 2)` | `2026-12-05` — `school_settings` (14 key + cache `DB::afterCommit` + `SchoolSettingSeeder`), `audit_logs` (`AuditLogger` + ORM immutable + `AuditLogEntry` TS), `LocalMediaStorageService` + `public/storage`, MySQL `sim_madrasah` verified, Senior Review `APPROVED` |
+| `CORE-TSK-04` | `feature/core-tsk-04-design-system` | `56 passed (580 assertions)` | `Lint 0 / Pint pass / vue-tsc 0 / Build OK` | `APPROVED (Tier 3)` | `2026-12-06` — Token Tailwind v4 + `@fontsource/plus-jakarta-sans`, 12 primitives + 10 composites + `AppLayout`/`PublicLayout` (mobile drawer `<=900px`, SVG logo fallback, Flash `AppToast`), `StatusBadge` 6 enum domain, integrasi `Dashboard/Index.vue` & `Welcome.vue`, Chrome `1440px` & `390px` OK, Senior Review `APPROVED` |
 | `ACD-TSK-01` | — | — | — | `PENDING` | — |
 | `ATT-TSK-01` | — | — | — | `PENDING` | — |
 | `FIN-TSK-01` | — | — | — | `PENDING` | — |
