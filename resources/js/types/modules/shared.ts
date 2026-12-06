@@ -20,10 +20,10 @@ export interface AuthUser {
 }
 
 export interface FlashMessages {
-    success?: string;
-    error?: string;
-    warning?: string;
-    info?: string;
+    success?: string | null;
+    error?: string | null;
+    warning?: string | null;
+    info?: string | null;
 }
 
 export interface SharedPageProps {
@@ -78,4 +78,69 @@ export interface AuditLogEntry {
     ip_address: string | null;
     created_at: string;
     user?: Pick<AuthUser, 'id' | 'name'> | null;
+}
+
+export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'danger';
+export type ButtonSize = 'sm' | 'md';
+export type BadgeTone = 'emerald' | 'amber' | 'rose' | 'blue' | 'slate';
+export type AlertTone = 'info' | 'success' | 'warning' | 'danger' | 'warn' | 'error';
+export type ToastType = 'success' | 'error' | 'warning' | 'info';
+export type KpiSubTone = 'emerald' | 'warn' | 'danger' | 'muted';
+export type StatusBadgeDomain =
+    'academic' | 'attendance' | 'method' | 'finance' | 'publish' | 'news';
+
+export interface SelectOption {
+    value: string | number;
+    label: string;
+    disabled?: boolean;
+}
+
+export interface ActionMenuItem {
+    label: string;
+    icon?: string;
+    tone?: 'default' | 'primary' | 'danger';
+    divider?: boolean;
+    visible?: boolean;
+    onClick: () => void;
+}
+
+export interface DetailListRow {
+    label: string;
+    value?: string | number | null;
+}
+
+export interface TabItem {
+    key: string;
+    label: string;
+    count?: number | string;
+}
+
+export interface PaginationMeta {
+    total: number;
+    from: number;
+    to: number;
+    current_page: number;
+    last_page: number;
+    per_page: number;
+}
+
+export interface NavItem {
+    id: string;
+    label: string;
+    href: string | null;
+    permission?: string;
+    icon?: string;
+    matchPrefixes?: string[];
+    badge?: string;
+}
+
+export interface NavGroup {
+    group: string;
+    items: NavItem[];
+}
+
+export interface ToastItem {
+    id: number;
+    type: ToastType;
+    message: string;
 }
