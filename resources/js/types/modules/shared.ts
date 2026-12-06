@@ -80,6 +80,102 @@ export interface AuditLogEntry {
     user?: Pick<AuthUser, 'id' | 'name'> | null;
 }
 
+export interface UserAccountItem {
+    id: number;
+    name: string;
+    username: string | null;
+    email: string;
+    phone: string | null;
+    role: InternalRole | null;
+    role_label: string;
+    is_active: boolean;
+    initials: string;
+    created_at: string | null;
+    updated_at: string | null;
+}
+
+export interface PasswordResetRequestItem {
+    id: number;
+    identifier: string;
+    note: string | null;
+    user_id: number | null;
+    status: 'pending' | 'resolved';
+    created_at: string | null;
+    user: Pick<
+        UserAccountItem,
+        'id' | 'name' | 'username' | 'email' | 'role' | 'role_label' | 'is_active'
+    > | null;
+}
+
+export interface ProfilePageProps {
+    profile: UserAccountItem;
+}
+
+export interface AdminUsersFilterState {
+    search: string;
+    role: InternalRole | '';
+    status: 'active' | 'inactive' | '';
+    per_page: number;
+}
+
+export interface AdminUsersSummary {
+    total: number;
+    active: number;
+    inactive: number;
+    pending_resets: number;
+}
+
+export interface AdminUsersPageProps {
+    users: {
+        data: UserAccountItem[];
+        meta: PaginationMeta;
+    };
+    filters: AdminUsersFilterState;
+    summary: AdminUsersSummary;
+    pendingResetRequests: PasswordResetRequestItem[];
+    roleOptions: SelectOption[];
+}
+
+export interface ProfileUpdateFormData {
+    name: string;
+    email: string;
+    phone: string;
+}
+
+export interface ProfilePasswordFormData {
+    current_password: string;
+    password: string;
+    password_confirmation: string;
+}
+
+export interface UserCreateFormData {
+    name: string;
+    username: string;
+    email: string;
+    phone: string;
+    role: InternalRole;
+    is_active: boolean;
+    password: string;
+    password_confirmation: string;
+}
+
+export interface UserEditFormData {
+    name: string;
+    username: string;
+    email: string;
+    phone: string;
+    role: InternalRole;
+    is_active: boolean;
+    reason: string;
+}
+
+export interface UserResetPasswordFormData {
+    password: string;
+    password_confirmation: string;
+    reason: string;
+    reset_request_id: number | null;
+}
+
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'danger';
 export type ButtonSize = 'sm' | 'md';
 export type BadgeTone = 'emerald' | 'amber' | 'rose' | 'blue' | 'slate';

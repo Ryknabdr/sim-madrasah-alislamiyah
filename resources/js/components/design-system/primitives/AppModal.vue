@@ -43,12 +43,15 @@ function handleInteractOutside(event: Event): void {
     <DialogRoot :open="open" @update:open="handleOpenChange">
         <DialogPortal>
             <DialogOverlay class="fixed inset-0 z-50 bg-slate-900/52 backdrop-blur-[1px]" />
-            <div class="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <div
+                v-show="open"
+                class="pointer-events-none fixed inset-0 z-50 flex items-center justify-center p-4"
+            >
                 <DialogContent
                     :aria-describedby="undefined"
                     :class="[
                         wide ? 'max-w-[780px]' : 'max-w-[560px]',
-                        'flex max-h-[90vh] w-full flex-col overflow-hidden rounded-[14px] border border-slate-200 bg-white shadow-xl focus:outline-none',
+                        'pointer-events-auto flex max-h-[90vh] w-full flex-col overflow-hidden rounded-[14px] border border-slate-200 bg-white shadow-xl focus:outline-none',
                     ]"
                     @pointer-down-outside="handleInteractOutside"
                     @interact-outside="handleInteractOutside"

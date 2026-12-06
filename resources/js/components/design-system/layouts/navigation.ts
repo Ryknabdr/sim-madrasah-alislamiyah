@@ -1,4 +1,6 @@
 import { dashboard, home } from '@/routes';
+import { index as adminUsersIndex } from '@/routes/admin/users';
+import { show as profileShow } from '@/routes/profile';
 import type { InternalRole, NavGroup, NavItem } from '@/types';
 
 const ROLE_DASHBOARD_LABELS: Record<InternalRole, string> = {
@@ -23,9 +25,10 @@ function buildPrimaryGroup(role: InternalRole): NavGroup {
             {
                 id: 'my_profile',
                 label: 'Profil & Password Saya',
-                href: null,
+                href: profileShow.url(),
                 permission: 'core.profile.update',
                 icon: 'profile',
+                matchPrefixes: ['/profile'],
             },
         ],
     };
@@ -44,9 +47,10 @@ const ROLE_EXTRA_GROUPS: Record<InternalRole, NavGroup[]> = {
                 {
                     id: 'admin_rbac',
                     label: 'Manajemen Akun & RBAC',
-                    href: null,
+                    href: adminUsersIndex.url(),
                     permission: 'core.users.manage',
                     icon: 'users',
+                    matchPrefixes: ['/admin/users'],
                 },
                 {
                     id: 'admin_settings',

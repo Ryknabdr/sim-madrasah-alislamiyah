@@ -55,9 +55,12 @@ function handleCancel(): void {
     <AlertDialogRoot :open="open" @update:open="handleOpenChange">
         <AlertDialogPortal>
             <AlertDialogOverlay class="fixed inset-0 z-[60] bg-slate-900/52 backdrop-blur-[1px]" />
-            <div class="fixed inset-0 z-[60] flex items-center justify-center p-4">
+            <div
+                v-show="open"
+                class="pointer-events-none fixed inset-0 z-[60] flex items-center justify-center p-4"
+            >
                 <AlertDialogContent
-                    class="flex w-full max-w-[460px] flex-col overflow-hidden rounded-[14px] border border-slate-200 bg-white shadow-xl focus:outline-none"
+                    class="pointer-events-auto flex w-full max-w-[460px] flex-col overflow-hidden rounded-[14px] border border-slate-200 bg-white shadow-xl focus:outline-none"
                     @escape-key-down="handleEscapeKeyDown"
                 >
                     <div class="border-b border-slate-200 px-[18px] py-[15px]">
