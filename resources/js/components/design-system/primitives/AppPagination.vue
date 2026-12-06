@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ChevronLeft, ChevronRight } from 'lucide-vue-next';
-import { computed } from 'vue';
+import { computed, useId } from 'vue';
 
 const props = withDefaults(
     defineProps<{
@@ -18,6 +18,8 @@ const props = withDefaults(
         scaleHint: undefined,
     },
 );
+
+const perPageSelectId = useId();
 
 const emit = defineEmits<{
     (e: 'page-change', page: number): void;
@@ -84,9 +86,14 @@ function handlePerPageChange(event: Event): void {
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
-            <label class="inline-flex items-center gap-1.5 text-xs text-slate-600">
+            <label
+                :for="perPageSelectId"
+                class="inline-flex items-center gap-1.5 text-xs text-slate-600"
+            >
                 <span>Per hal:</span>
                 <select
+                    :id="perPageSelectId"
+                    name="per_page"
                     :value="perPage"
                     aria-label="Jumlah baris per halaman"
                     class="w-[68px] rounded-md border border-slate-300 bg-white px-1.5 py-1 text-xs font-medium text-slate-800 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 focus:outline-none"

@@ -31,6 +31,7 @@ import {
 import AppBadge from '@/components/design-system/primitives/AppBadge.vue';
 import AppButton from '@/components/design-system/primitives/AppButton.vue';
 import AppToast from '@/components/design-system/primitives/AppToast.vue';
+import { show as profileShow } from '@/routes/profile';
 import { INTERNAL_ROLE_LABELS, type NavGroup, type NavItem, type SharedPageProps } from '@/types';
 
 const props = withDefaults(
@@ -79,6 +80,10 @@ const roleLabel = computed(() => {
 
     return role ? INTERNAL_ROLE_LABELS[role] : 'Belum Ditugaskan';
 });
+
+const canAccessProfile = computed(() =>
+    page.props.auth.permissions.includes('core.profile.update'),
+);
 
 const activeBreadcrumb = computed(() => {
     if (props.breadcrumb) {
@@ -247,8 +252,24 @@ onBeforeUnmount(() => {
                 <div class="flex shrink-0 items-center gap-2.5">
                     <AppBadge tone="emerald">{{ roleCode }}</AppBadge>
 
+                    <Link
+                        v-if="page.props.auth.user && canAccessProfile"
+                        :href="profileShow.url()"
+                        :title="`Profil & Password: ${page.props.auth.user.name}`"
+                        class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white py-1 pr-2.5 pl-[5px] text-[12.5px] font-semibold text-slate-800 transition hover:border-emerald-300 hover:bg-emerald-50/40 focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:outline-none max-[900px]:p-[3px]"
+                    >
+                        <span
+                            class="grid h-[26px] w-[26px] shrink-0 place-items-center rounded-full bg-emerald-100 text-[11px] font-bold text-emerald-800"
+                        >
+                            {{ page.props.auth.user.initials }}
+                        </span>
+                        <span class="max-w-[180px] truncate max-[900px]:hidden">
+                            {{ page.props.auth.user.name }}
+                        </span>
+                    </Link>
+
                     <div
-                        v-if="page.props.auth.user"
+                        v-else-if="page.props.auth.user"
                         :title="page.props.auth.user.name"
                         class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white py-1 pr-2.5 pl-[5px] text-[12.5px] font-semibold text-slate-800 max-[900px]:p-[3px]"
                     >

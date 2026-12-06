@@ -4,6 +4,8 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Core\Audit\Models\AuditLog;
+use App\Core\AuthRbac\Enums\InternalRole;
+use App\Core\AuthRbac\Models\PasswordResetRequest;
 use App\Core\Settings\Models\SchoolSetting;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -149,5 +151,52 @@ class User extends Authenticatable
     public function updatedSchoolSettings(): HasMany
     {
         return $this->hasMany(SchoolSetting::class, 'updated_by');
+    }
+
+    /**
+     * @return HasMany<PasswordResetRequest, $this>
+     */
+    public function passwordResetRequests(): HasMany
+    {
+        return $this->hasMany(PasswordResetRequest::class, 'user_id');
+    }
+
+    /**
+     * Build the standardized account summary payload shared across Core profile and admin views.
+     *
+     * @return array{
+     *     id: int,
+     *     name: string,
+     *     username: string|null,
+     *     email: string,
+     *     phone: string|null,
+     *     role: string|null,
+     *     role_label: string,
+     *     is_active: bool,
+     *     initials: string,
+     *     created_at: string|null,
+     *     updated_at: string|null,
+     * }
+     */
+    public function toAccountPayload(): array
+    {
+        $this->loadMissing('roles:id,name');
+        $roleKey = $this->primaryRole();
+        $roleEnum = $roleKey !== null ? InternalRole::tryFrom($roleKey) : null;
+        $timezone = (string) config('app.timezone', 'Asia/Jakarta');
+
+        return [
+            'id' => $this->id,
+            'name' => $this->name,
+            'username' => $this->username,
+            'email' => $this->email,
+            'phone' => $this->phone,
+            'role' => $roleKey,
+            'role_label' => $roleEnum?->label() ?? 'Belum Ditugaskan',
+            'is_active' => $this->is_active,
+            'initials' => $this->initials(),
+            'created_at' => $this->created_at?->timezone($timezone)->format('d M Y, H:i'),
+            'updated_at' => $this->updated_at?->timezone($timezone)->format('d M Y, H:i'),
+        ];
     }
 }
