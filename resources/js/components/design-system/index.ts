@@ -3,6 +3,7 @@ export { default as AppAlert } from './primitives/AppAlert.vue';
 export { default as AppBadge } from './primitives/AppBadge.vue';
 export { default as AppButton } from './primitives/AppButton.vue';
 export { default as AppCard } from './primitives/AppCard.vue';
+export { default as AppCheckbox } from './primitives/AppCheckbox.vue';
 export { default as AppInput } from './primitives/AppInput.vue';
 export { default as AppInputError } from './primitives/AppInputError.vue';
 export { default as AppLabel } from './primitives/AppLabel.vue';
@@ -26,6 +27,7 @@ export { default as TabBar } from './composites/TabBar.vue';
 
 // Layouts
 export { default as AppLayout } from './layouts/AppLayout.vue';
+export { default as BrandEmblem } from './layouts/BrandEmblem.vue';
 export { default as PublicLayout } from './layouts/PublicLayout.vue';
 
 // Shared UI Types

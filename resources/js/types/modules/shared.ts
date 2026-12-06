@@ -176,7 +176,7 @@ export interface UserResetPasswordFormData {
     reset_request_id: number | null;
 }
 
-export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'danger';
+export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'danger' | 'link';
 export type ButtonSize = 'sm' | 'md';
 export type BadgeTone = 'emerald' | 'amber' | 'rose' | 'blue' | 'slate';
 export type AlertTone = 'info' | 'success' | 'warning' | 'danger' | 'warn' | 'error';

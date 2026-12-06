@@ -1,15 +1,17 @@
 <script setup lang="ts">
-withDefaults(
+const props = withDefaults(
     defineProps<{
         title?: string;
         subtitle?: string;
         padded?: boolean;
+        spacious?: boolean;
         muted?: boolean;
     }>(),
     {
         title: undefined,
         subtitle: undefined,
         padded: true,
+        spacious: false,
         muted: false,
     },
 );
@@ -18,8 +20,8 @@ withDefaults(
 <template>
     <section
         :class="[
-            muted ? 'bg-slate-50 shadow-none' : 'bg-white shadow-xs',
-            padded ? 'p-[18px] max-[900px]:p-3.5' : '',
+            props.muted ? 'bg-slate-50 shadow-none' : 'bg-white shadow-xs',
+            !props.padded ? '' : props.spacious ? 'p-6 sm:p-8' : 'p-[18px] max-[900px]:p-3.5',
             'rounded-xl border border-slate-200',
         ]"
     >

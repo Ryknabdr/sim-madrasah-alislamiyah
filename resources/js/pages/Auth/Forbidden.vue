@@ -2,17 +2,16 @@
 import { Head, usePage } from '@inertiajs/vue3';
 import { ArrowLeft, Home, LogIn, ShieldAlert } from 'lucide-vue-next';
 import { computed } from 'vue';
-import AuthButton from '@/components/auth/AuthButton.vue';
-import AuthLogo from '@/components/auth/AuthLogo.vue';
+import { AppBadge, AppButton, AppCard, BrandEmblem } from '@/components/design-system';
 import { dashboard, home, login } from '@/routes';
-import { type ForbiddenPageProps, INTERNAL_ROLE_LABELS } from '@/types';
+import { type ForbiddenPageProps, INTERNAL_ROLE_LABELS, type SharedPageProps } from '@/types';
 
 const props = withDefaults(defineProps<ForbiddenPageProps>(), {
     status: 403,
     message: 'Anda tidak memiliki izin untuk membuka halaman atau melakukan tindakan ini.',
 });
 
-const page = usePage();
+const page = usePage<SharedPageProps>();
 
 const roleLabel = computed(() => {
     const role = page.props.auth.role;
@@ -27,18 +26,16 @@ const roleLabel = computed(() => {
     <div
         class="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4 py-10 sm:px-6"
     >
-        <div
-            class="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm sm:p-8"
-        >
+        <AppCard spacious class="w-full max-w-lg text-center">
             <div class="flex justify-center">
-                <AuthLogo size="md" />
+                <BrandEmblem size="md" />
             </div>
 
-            <div
-                class="mx-auto mt-5 inline-flex items-center gap-2 rounded-full border border-rose-200 bg-rose-50 px-3.5 py-1 text-xs font-bold tracking-wide text-rose-700 uppercase"
-            >
-                <ShieldAlert class="h-4 w-4 text-rose-600" />
-                <span>HTTP {{ props.status }} Forbidden</span>
+            <div class="mt-5 flex justify-center">
+                <AppBadge tone="rose" size="md">
+                    <ShieldAlert class="h-3.5 w-3.5" aria-hidden="true" />
+                    <span class="tracking-wide uppercase">HTTP {{ props.status }} Forbidden</span>
+                </AppBadge>
             </div>
 
             <h1 class="mt-4 text-2xl font-bold text-slate-900">Akses Ditolak</h1>
@@ -47,42 +44,46 @@ const roleLabel = computed(() => {
                 {{ props.message }}
             </p>
 
-            <div
+            <AppCard
                 v-if="page.props.auth.user"
-                class="mt-5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-left text-xs text-slate-600"
+                muted
+                class="mt-5 text-left text-xs text-slate-600"
             >
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="font-semibold text-slate-800">
                         {{ page.props.auth.user.name }}
                     </span>
-                    <span
-                        v-if="roleLabel"
-                        class="inline-flex items-center rounded-full border border-slate-300 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-slate-700"
-                    >
+                    <AppBadge v-if="roleLabel" tone="slate" size="sm">
                         Peran: {{ roleLabel }} ({{ page.props.auth.role }})
-                    </span>
+                    </AppBadge>
                 </div>
-                <p class="mt-1 text-slate-500">
+                <p class="mt-1.5 text-slate-500">
                     Jika Anda memerlukan akses fitur ini, hubungi Admin Madrasah.
                 </p>
-            </div>
+            </AppCard>
 
-            <div class="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
-                <AuthButton v-if="page.props.auth.user" :href="dashboard.url()">
-                    <ArrowLeft class="h-4 w-4" />
-                    <span>Kembali ke Dashboard</span>
-                </AuthButton>
+            <template #footer>
+                <div class="flex flex-col gap-2.5 sm:flex-row sm:justify-center">
+                    <AppButton
+                        v-if="page.props.auth.user"
+                        variant="primary"
+                        :href="dashboard.url()"
+                    >
+                        <ArrowLeft class="h-4 w-4" aria-hidden="true" />
+                        <span>Kembali ke Dashboard</span>
+                    </AppButton>
 
-                <AuthButton v-else :href="login.url()">
-                    <LogIn class="h-4 w-4" />
-                    <span>Masuk ke Sistem</span>
-                </AuthButton>
+                    <AppButton v-else variant="primary" :href="login.url()">
+                        <LogIn class="h-4 w-4" aria-hidden="true" />
+                        <span>Masuk ke Sistem</span>
+                    </AppButton>
 
-                <AuthButton variant="outline" :href="home.url()">
-                    <Home class="h-4 w-4" />
-                    <span>Ke Beranda</span>
-                </AuthButton>
-            </div>
-        </div>
+                    <AppButton variant="outline" :href="home.url()">
+                        <Home class="h-4 w-4" aria-hidden="true" />
+                        <span>Ke Beranda</span>
+                    </AppButton>
+                </div>
+            </template>
+        </AppCard>
     </div>
 </template>

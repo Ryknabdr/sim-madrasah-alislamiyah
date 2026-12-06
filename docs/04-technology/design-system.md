@@ -51,27 +51,33 @@ Didefinisikan via CSS custom properties & Tailwind CSS v4 `@theme` dengan font u
 ```text
 resources/js/components/design-system/
 ├── index.ts
-├── primitives/   # AppButton, AppInput, AppTextarea, AppSelect, AppLabel, AppInputError, AppBadge, AppCard, AppModal, AppAlert, AppPagination, AppToast
+├── primitives/   # AppButton, AppInput, AppCheckbox, AppTextarea, AppSelect, AppLabel, AppInputError, AppBadge, AppCard, AppModal, AppAlert, AppPagination, AppToast
 ├── composites/   # ActionMenu, ConfirmDialog, DataTable, DetailList, EmptyState, FormField, KpiCard, PageHeader, StatusBadge, TabBar
-└── layouts/      # AppLayout, PublicLayout
+└── layouts/      # AppLayout, BrandEmblem, PublicLayout
 ```
 
 ### Kontrak TypeScript Komponen Utama (Wajib Dipatuhi pada `CORE-TSK-04` s/d `PUB-TSK-04`)
 
 1. **`AppButton.vue`**:
-   - Props: `variant?: 'primary' | 'secondary' | 'outline' | 'danger'` (default `'primary'`), `size?: 'sm' | 'md'` (default `'md'`), `type?: 'button' | 'submit' | 'reset'` (default `'button'`), `block?: boolean`, `loading?: boolean`, `disabled?: boolean`, `href?: string`.
+   - Props: `variant?: 'primary' | 'secondary' | 'outline' | 'danger' | 'link'` (default `'primary'`), `size?: 'sm' | 'md'` (default `'md'`), `type?: 'button' | 'submit' | 'reset'` (default `'button'`), `block?: boolean`, `loading?: boolean`, `disabled?: boolean`, `href?: string`.
    - Aturan: Maksimal **1 tombol `primary`** sebagai aksi utama pada header halaman/modal; tombol `href` merender `<Link>` Inertia dengan tampilan identik.
 
-2. **`AppModal.vue`**:
+2. **`AppCard.vue`, `AppCheckbox.vue`, `AppInput.vue`, & `BrandEmblem.vue`**:
+   - `AppCard`: Props `title?`, `subtitle?`, `padded?: boolean` (default `true`), `spacious?: boolean` (default `false`; pakai `spacious` untuk kartu fokus standalone seperti Login/403 tanpa menimpa radius `rounded-xl` atau `shadow-xs`), `muted?: boolean`.
+   - `AppCheckbox`: Props `modelValue?: boolean`, `id?`, `name?`, `label?`, `disabled?`, `required?`; Emits `(e: 'update:modelValue', value: boolean): void`.
+   - `AppInput`: Props `modelValue?`, `type?`, `placeholder?`, `hasError?`, `showPasswordToggle?: boolean` (default `false`, menampilkan toggle `Eye`/`EyeOff` saat `type === 'password'` dengan dukungan `disabled` & `aria-pressed`), `disabled?`, `readonly?`, `required?`, `autocomplete?`, `min?`/`max?`/`step?`; memancarkan `update:modelValue` & expose `focus()`.
+   - `BrandEmblem`: Props `size?: 'sm' | 'md' | 'lg'` (default `'sm'` untuk `AppLayout`/`PublicLayout`, `'md'` untuk `403 Forbidden`, `'lg'` untuk kartu `Login`).
+
+3. **`AppModal.vue`**:
    - Props: `open: boolean`, `title: string`, `wide?: boolean` (default `false`).
    - Emits: `(e: 'close'): void` (menutup saat klik tombol `×`, klik backdrop, atau tekan `Escape`).
    - Slots: `#default` (body modal), `#footer` (aksi tombol batal/simpan).
 
-3. **`ConfirmDialog.vue`** *(Pengganti mutlak `window.confirm()`)*:
+4. **`ConfirmDialog.vue`** *(Pengganti mutlak `window.confirm()`)*:
    - Props: `open: boolean`, `title: string`, `message: string`, `confirmLabel?: string` (default `'Ya, Lanjutkan'`), `cancelLabel?: string` (default `'Batal'`), `tone?: 'danger' | 'primary'` (default `'danger'`), `loading?: boolean`.
    - Emits: `(e: 'confirm'): void`, `(e: 'cancel'): void`.
 
-4. **`ActionMenu.vue`** *(Tombol Kebab Tiga Titik `⋮` pada setiap baris tabel)*:
+5. **`ActionMenu.vue`** *(Tombol Kebab Tiga Titik `⋮` pada setiap baris tabel)*:
    - Props: `items: ActionMenuItem[]` — tipe `ActionMenuItem`:
      ```ts
      export interface ActionMenuItem {
@@ -85,16 +91,16 @@ resources/js/components/design-system/
      ```
    - Perilaku Wajib: Menu melayang dirender via `<Teleport to="body">` agar tidak terpotong `overflow-x: auto` tabel, otomatis menghitung posisi atas/bawah viewport, dan menutup saat klik luar, scroll, atau tekan `Escape`.
 
-5. **`DetailList.vue`** *(Konten baku seluruh modal "Detail ...")*:
+6. **`DetailList.vue`** *(Konten baku seluruh modal "Detail ...")*:
    - Props: `rows: Array<{ label: string; value?: string | number | null }>`.
    - Slots: `#value="{ row }"` *(opsional, misal merender `<StatusBadge>` atau kode monospace)*.
 
-6. **`DataTable.vue` + `AppPagination.vue` + `EmptyState.vue`**:
+7. **`DataTable.vue` + `AppPagination.vue` + `EmptyState.vue`**:
    - `DataTable`: Props `loading?: boolean`, `isEmpty?: boolean`, `colspan: number`; Slots: `#filters` (bar pencarian/filter kiri & badge jumlah kanan), `#head`, `#body`, `#empty`, `#footer`.
    - `AppPagination`: Props `total: number`, `from: number`, `to: number`, `currentPage: number`, `lastPage: number`, `perPage: number`, `perPageOptions?: number[]` (default `[5, 10, 25]`), `scaleHint?: string` (mis. `'Skala riil: 284 siswa'`). Emits: `page-change(page: number)`, `per-page-change(size: number)`.
    - `EmptyState`: Props `title?: string`, `subtitle?: string`, `resetLabel?: string` (default `'Reset Filter'`), `showReset?: boolean`. Emits: `reset()`.
 
-7. **`TabBar.vue` & `KpiCard.vue` & `PageHeader.vue`**:
+8. **`TabBar.vue` & `KpiCard.vue` & `PageHeader.vue`**:
    - `TabBar`: Props `tabs: Array<{ key: string; label: string }>`, `modelValue: string`. Emits: `update:modelValue(key: string)`.
    - `KpiCard`: Props `label: string`, `value: string | number`, `sub?: string`, `subTone?: 'emerald' | 'warn' | 'danger' | 'muted'`.
    - `PageHeader`: Props `title: string`, `subtitle?: string`. Slots: `#actions`.
@@ -136,3 +142,4 @@ resources/js/components/design-system/
 5. **Toast Terpusat (`AppToast`)**: Notifikasi Toast dibangun sebagai komponen internal `AppToast.vue` pada `primitives/` dan dirender tunggal di `AppLayout.vue` / `PublicLayout.vue` dari watcher `usePage().props.flash` (`success | error | warning | info`). Halaman bisnis dilarang memanggil toast secara ad-hoc di luar flash/event layout.
 6. **Leaflet Marker Vite Build & Offline Fallback**: Setiap komponen peta Leaflet (`SettingsGeofence.vue`, `DailyCheckIn.vue`, `Public/Map.vue`) **wajib memakai marker `L.divIcon` atau import aset eksplisit** (bukan path PNG default Leaflet yang rawan `404` saat `npm run build`), serta menampilkan label teks koordinat/jarak tetap terbaca jika tile OpenStreetMap sedang lambat atau *offline*.
 7. **Logo Madrasah & Aset Gambar Aman**: Logo resmi **MA Al-Islamiyah Danawarih** tersedia di `public/images/logo-madrasah.png` (PNG transparan `166x166`) untuk header sidebar, halaman login, website publik, serta kop surat PDF A4, disertai **emblem SVG in-house** sebagai fallback otomatis bila file gambar tidak ditemukan.
+8. **Automated ESLint Enforcement**: `eslint.config.js` memblokir `alert`/`confirm`/`prompt` di seluruh `resources/js/**` serta memblokir tag HTML kontrol mentah (`<button>`, `<input>`, `<select>`, `<textarea>`, `<table>`, `<label>`) dan impor langsung `reka-ui` pada `resources/js/pages/**` maupun komponen fitur di luar `design-system/`.
