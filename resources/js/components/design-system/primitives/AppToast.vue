@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { usePage } from '@inertiajs/vue3';
+import { router, usePage } from '@inertiajs/vue3';
 import { AlertCircle, AlertTriangle, CheckCircle2, Info, X } from 'lucide-vue-next';
-import { computed, onBeforeUnmount, ref, watch, type Component } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch, type Component } from 'vue';
 import type { FlashMessages, SharedPageProps, ToastItem, ToastType } from '@/types';
 
 const props = withDefaults(
@@ -19,8 +19,11 @@ const page = usePage<SharedPageProps>();
 const toasts = ref<ToastItem[]>([]);
 const timers = new Map<number, ReturnType<typeof setTimeout>>();
 let nextToastId = 1;
+let detachRouterListeners: Array<() => void> = [];
+let readyForVisitFlash = false;
+let visitIncludesFlash = true;
 
-const resolvedFlash = computed<FlashMessages>(() => props.flash ?? page.props.flash ?? {});
+const hasExplicitFlashProp = computed(() => props.flash !== undefined);
 
 const TOAST_BORDER_CLASSES: Record<ToastType, string> = {
     success: 'border-l-4 border-l-emerald-500',
@@ -100,15 +103,65 @@ function enqueueFlash(flash: FlashMessages): void {
     }
 }
 
-watch(
-    () => resolvedFlash.value,
-    (nextFlash) => {
-        enqueueFlash(nextFlash);
-    },
-    { immediate: true },
-);
+if (hasExplicitFlashProp.value) {
+    watch(
+        () => props.flash,
+        (nextFlash) => {
+            if (nextFlash) {
+                enqueueFlash(nextFlash);
+            }
+        },
+        { immediate: true, deep: true },
+    );
+}
+
+onMounted(() => {
+    if (hasExplicitFlashProp.value) {
+        return;
+    }
+
+    enqueueFlash(page.props.flash ?? {});
+
+    detachRouterListeners = [
+        router.on('start', (event) => {
+            const only = event.detail.visit.only ?? [];
+            visitIncludesFlash = only.length === 0 || only.includes('flash');
+            readyForVisitFlash = false;
+        }),
+        router.on('beforeUpdate', () => {
+            readyForVisitFlash = true;
+        }),
+        router.on('success', (event) => {
+            if (!readyForVisitFlash || !visitIncludesFlash) {
+                return;
+            }
+
+            readyForVisitFlash = false;
+            const nextFlash = (event.detail.page.props as Partial<SharedPageProps>).flash;
+
+            if (nextFlash) {
+                enqueueFlash(nextFlash);
+            }
+        }),
+        router.on('error', (event) => {
+            if (!readyForVisitFlash || !visitIncludesFlash) {
+                return;
+            }
+
+            readyForVisitFlash = false;
+            const nextFlash = ((event.detail.page?.props ?? page.props) as Partial<SharedPageProps>)
+                .flash;
+
+            if (nextFlash) {
+                enqueueFlash(nextFlash);
+            }
+        }),
+    ];
+});
 
 onBeforeUnmount(() => {
+    detachRouterListeners.forEach((detach) => detach());
+    detachRouterListeners = [];
     timers.forEach((timer) => clearTimeout(timer));
     timers.clear();
 });

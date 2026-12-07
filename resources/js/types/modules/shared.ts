@@ -176,6 +176,47 @@ export interface UserResetPasswordFormData {
     reset_request_id: number | null;
 }
 
+export interface SchoolSettingsData {
+    school_name: string;
+    npsn: string;
+    address: string;
+    email: string;
+    phone: string;
+    visi: string;
+    misi: string;
+    school_latitude: string;
+    school_longitude: string;
+    geofence_radius_meters: number | string;
+    max_gps_accuracy_meters: number | string;
+    check_in_time: string;
+    check_out_time: string;
+    gate_qr_token: string;
+}
+
+export interface SchoolSettingsFormData extends SchoolSettingsData {
+    reason: string;
+}
+
+export interface SchoolSettingsDefaultsData {
+    school_latitude: string;
+    school_longitude: string;
+    geofence_radius_meters: number;
+    max_gps_accuracy_meters: number;
+    check_in_time: string;
+    check_out_time: string;
+}
+
+export interface SchoolSettingsLastUpdatedData {
+    at: string | null;
+    by: string | null;
+}
+
+export interface SettingsGeofencePageProps {
+    settings: SchoolSettingsData;
+    defaults: SchoolSettingsDefaultsData;
+    lastUpdated: SchoolSettingsLastUpdatedData;
+}
+
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'danger' | 'link';
 export type ButtonSize = 'sm' | 'md';
 export type BadgeTone = 'emerald' | 'amber' | 'rose' | 'blue' | 'slate';

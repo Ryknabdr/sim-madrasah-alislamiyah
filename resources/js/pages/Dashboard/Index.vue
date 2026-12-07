@@ -13,6 +13,7 @@ import {
     PageHeader,
 } from '@/components/design-system';
 import { entry as adminEntry } from '@/routes/admin';
+import { show as adminSettingsShow } from '@/routes/admin/settings';
 import { INTERNAL_ROLE_LABELS, type DetailListRow, type SharedPageProps } from '@/types';
 
 const page = usePage<SharedPageProps>();
@@ -54,6 +55,14 @@ const accountRows = computed<DetailListRow[]>(() => {
                 </AppBadge>
                 <AppButton variant="outline" size="sm" :href="adminEntry.url()">
                     Uji Rute Khusus Admin (/admin)
+                </AppButton>
+                <AppButton
+                    v-if="page.props.auth.permissions.includes('core.settings.manage')"
+                    variant="outline"
+                    size="sm"
+                    :href="adminSettingsShow.url()"
+                >
+                    Profil &amp; Geofencing GPS
                 </AppButton>
             </template>
         </PageHeader>

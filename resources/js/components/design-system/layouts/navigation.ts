@@ -1,4 +1,5 @@
 import { dashboard, home } from '@/routes';
+import { show as adminSettingsShow } from '@/routes/admin/settings';
 import { index as adminUsersIndex } from '@/routes/admin/users';
 import { show as profileShow } from '@/routes/profile';
 import type { InternalRole, NavGroup, NavItem } from '@/types';
@@ -55,9 +56,10 @@ const ROLE_EXTRA_GROUPS: Record<InternalRole, NavGroup[]> = {
                 {
                     id: 'admin_settings',
                     label: 'Profil & Geofencing GPS',
-                    href: null,
+                    href: adminSettingsShow.url(),
                     permission: 'core.settings.manage',
                     icon: 'geofence',
+                    matchPrefixes: ['/admin/settings'],
                 },
             ],
         },

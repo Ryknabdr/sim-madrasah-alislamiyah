@@ -214,6 +214,7 @@ test('pages enforce consistent layout shell and standalone modal patterns', func
         'resources/js/pages/Dashboard/Index.vue',
         'resources/js/pages/Core/Profile.vue',
         'resources/js/pages/Core/UsersRbac.vue',
+        'resources/js/pages/Core/SettingsGeofence.vue',
     ];
 
     foreach ($internalPages as $relativePath) {

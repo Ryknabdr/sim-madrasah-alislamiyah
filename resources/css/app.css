@@ -3,6 +3,7 @@
 @import '@fontsource/plus-jakarta-sans/500.css';
 @import '@fontsource/plus-jakarta-sans/600.css';
 @import '@fontsource/plus-jakarta-sans/700.css';
+@import 'leaflet/dist/leaflet.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -281,6 +282,26 @@
         width: 58px;
         text-align: center;
         white-space: nowrap;
+    }
+
+    .sim-map-pin {
+        width: 28px;
+        height: 28px;
+        border-radius: 9999px;
+        background: var(--emerald-600);
+        border: 3px solid var(--slate-0);
+        box-shadow: 0 3px 10px rgba(6, 78, 59, 0.45);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .sim-map-pin::after {
+        content: '';
+        width: 8px;
+        height: 8px;
+        border-radius: 9999px;
+        background: var(--slate-0);
     }
 
     @media (max-width: 900px) {

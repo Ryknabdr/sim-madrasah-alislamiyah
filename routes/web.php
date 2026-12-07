@@ -4,6 +4,7 @@ use App\Core\AuthRbac\Http\Controllers\AdminUserRbacController;
 use App\Core\AuthRbac\Http\Controllers\LoginController;
 use App\Core\AuthRbac\Http\Controllers\PasswordResetRequestController;
 use App\Core\AuthRbac\Http\Controllers\ProfileController;
+use App\Core\Settings\Http\Controllers\AdminSettingsController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -48,6 +49,14 @@ Route::middleware(['auth', 'active_user'])->group(function (): void {
             Route::patch('/users/{user}/toggle-active', [AdminUserRbacController::class, 'toggleActive'])->name('users.toggle-active');
             Route::patch('/password-reset-requests/{passwordResetRequest}/resolve', [AdminUserRbacController::class, 'resolveResetRequest'])
                 ->name('password-reset-requests.resolve');
+        });
+
+    Route::middleware(['role:admin', 'permission:core.settings.manage'])
+        ->prefix('admin')
+        ->name('admin.')
+        ->group(function (): void {
+            Route::get('/settings', [AdminSettingsController::class, 'show'])->name('settings.show');
+            Route::put('/settings', [AdminSettingsController::class, 'update'])->name('settings.update');
         });
 });
 
