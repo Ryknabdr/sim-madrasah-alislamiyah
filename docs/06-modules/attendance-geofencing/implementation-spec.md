@@ -51,8 +51,8 @@
 ## 2. Core Actions, Services & Exporters
 
 - `GeofenceDistanceCalculator::haversineMeters(float $lat1, float $lng1, float $lat2, float $lng2): int`
-- `SubmitDailyGpsAttendanceAction`: cek `AcademicYear`, cek duplikasi & izin/sakit, cek radius `<= 100 m` & akurasi `<= 50 m` (lempar `ValidationException` HTTP 422), hitung `late_minutes` vs `settings.check_in_time`, simpan.
-- `ScanQrAttendanceAction`: menangani scan Piket Non-HP (`/teacher/piket/scan`, `teacher` memindai `qr_token` siswa mana pun via `AcademicReadContract::findStudentByQrToken`) serta Tab QR Mandiri (`/attendance/daily/qr`): untuk `student` hanya menerima `qr_token` miliknya sendiri (menolak `422` jika memindai kartu siswa lain) atau `school_settings.gate_qr_token`; untuk `teacher` menerima `school_settings.gate_qr_token` (atau `GTK-{nip}`). Cek duplikasi, simpan `qr_piket`.
+- `SubmitDailyGpsAttendanceAction`: cek `AcademicYear`; bila `(user_id, today, type)` sudah tercatat atau berstatus `Izin*`/`Sakit*`, kembalikan status `alreadyRecorded = true` beserta record eksisting (Controller membalas redirect `flash.info` *"Anda sudah tercatat presensi hari ini..."* tanpa menambah baris DB dan tanpa error `422`); bila belum tercatat, cek radius `<= 100 m`, akurasi `<= 50 m`, & aturan jam pulang (lempar `ValidationException` `HTTP 422` jika melanggar), hitung `late_minutes` vs `settings.check_in_time`, lalu simpan.
+- `ScanQrAttendanceAction`: menangani scan Piket (`/teacher/piket/scan`, `teacher` memindai `qr_token` siswa aktif mana pun via `AcademicReadContract::findStudentByQrToken` tanpa dibatasi `attendance_mode`) serta Tab QR Mandiri (`/attendance/daily/qr`): untuk `student` hanya menerima `qr_token` miliknya sendiri (menolak `422` jika memindai kartu siswa lain) atau `school_settings.gate_qr_token`; untuk `teacher` menerima `school_settings.gate_qr_token` (atau `GTK-{nip}`). Bila sudah tercatat pada hari & sesi yang sama, kembalikan `alreadyRecorded = true` (`flash.info` / alert informatif tanpa insert ganda); jika belum tercatat, simpan `qr_piket`.
 - `RecordManualPiketLeaveAction`: simpan/perbarui `Izin*`/`Sakit*` surat fisik + tulis `AuditLogger::record()` dalam `DB::transaction()`.
 - `SaveLessonAttendanceAction`: validasi guru pemilik jadwal -> upsert bulk `lesson_attendances` dalam `DB::transaction()`.
 - `CorrectAttendanceStatusAction`: khusus `tu`, memperbarui status + catatan + menulis `AuditLogger::record()`.
@@ -64,7 +64,7 @@
 
 | Route | Controller | Halaman Vue |
 | :--- | :--- | :--- |
-| `GET /attendance/daily` | `DailyAttendanceController@index` | `Attendance/DailyCheckIn.vue` (Tab GPS Haversine + Peta Radius vs Tab Scan Kartu QR) |
+| `GET /attendance/daily` | `DailyAttendanceController@index` | `Attendance/DailyCheckIn.vue` (Alert Info Sudah Absen + Tab GPS Haversine + Peta Radius vs Tab Scan Kartu QR) |
 | `POST /attendance/daily/gps` & `/daily/qr` | `DailyAttendanceController@storeGps`, `storeQr` | Submit dari `DailyCheckIn.vue` |
 | `GET /attendance/history` | `MyAttendanceHistoryController` | `Attendance/MyHistory.vue` (KPI + Filter Bulan/Status + Tabel Log) |
 | `GET /teacher/piket`, `POST /teacher/piket/scan`, `POST /teacher/piket/manual` | `PiketAttendanceController` | `Attendance/PiketQr.vue` (Tab Scan QR Non-HP + Tab Input Manual Surat*) |

@@ -39,8 +39,10 @@ Sistem mengakomodasi kondisi madrasah/pesantren yang melarang atau membatasi HP 
 1. Siswa tanpa HP presensi melalui **Kartu QR Siswa** yang dipindai Guru Piket (`qr_piket`).
 2. Status **Izin*** atau **Sakit*** dicatat secara manual oleh Guru Piket / Tata Usaha berdasarkan **surat fisik** dari orang tua/wali (`manual_piket`). Siswa tidak mengajukan izin/sakit secara mandiri lewat form online.
 
-### `RULE-005` — Pencegahan Presensi Harian Ganda (Composite Unique Key)
-Setiap pelaku presensi (`teacher` maupun `student`) hanya diperbolehkan mencatat maksimal **1 presensi masuk (`check_in`)** dan **1 presensi pulang (`check_out`)** pada tanggal yang sama melalui indeks komposit unik `(user_id, attendance_date, type)`. Jika sudah tercatat oleh Scan Piket / Surat Fisik* (`izin`/`sakit`), sistem menolak pencatatan duplikat dari GPS maupun QR.
+### `RULE-005` — Anti-Duplikasi Presensi Harian & Alert Informatif Sudah Absen (Lintas Mode Bebas)
+Setiap pelaku presensi (`teacher` maupun `student`) hanya diperbolehkan memiliki maksimal **1 catatan masuk (`check_in`)** dan **1 catatan pulang (`check_out`)** pada tanggal yang sama melalui indeks komposit unik `(user_id, attendance_date, type)`:
+1. **Bebas Lintas Mode**: Siswa bebas melakukan presensi mandiri melalui HP (`mobile_gps` / QR mandiri) **atau** diabsenkan oleh Guru Piket melalui Scan Kartu QR (`qr_piket`) — kolom `students.attendance_mode` hanya berfungsi sebagai label/preferensi default dan **tidak memblokir** penggunaan metode lainnya.
+2. **Idempoten dengan Alert Sudah Presensi (Bukan Ditolak Error)**: Apabila pelaku presensi sudah tercatat pada tanggal dan sesi yang sama (baik via GPS, Scan QR Piket, maupun `Izin*`/`Sakit*` surat fisik `manual_piket`), halaman presensi langsung menampilkan **alert informasi sudah absen** (jam & metode pencatatan), dan percobaan kirim/scan ulang pada hari dan sesi yang sama tetap ditangani secara ramah tanpa menambah baris ganda di database dan tanpa memunculkan penolakan error keras (`422` hanya dipakai untuk pelanggaran validasi seperti di luar radius `> 100 m`, akurasi `> 50 m`, di luar jam pulang, atau scan kartu milik siswa lain).
 
 ### `RULE-006` — Pemisahan Tegas Rekap Siswa vs Rekap Guru & Mode Read-Only Pimpinan
 Rekap presensi wajib dipisah antara **Rekap Siswa (`284`)** dan **Rekap Guru (`28`)** pada mode **Harian** dan **Bulanan**. **Tata Usaha** berwenang melakukan koreksi status administratif (wajib ber-Audit Log) dan ekspor PDF/Excel, sedangkan **Kepala Sekolah** murni bersifat **Read-Only**.

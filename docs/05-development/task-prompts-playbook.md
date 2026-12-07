@@ -235,7 +235,7 @@ Setiap kali mau mengerjakan 1 Task ID dari [`task-backlog.md`](./task-backlog.md
 - **Branch:** `feature/att-tsk-02-gps-qr-checkin` (dari `dev`)
 - **Prompt Kerjakan:**
   ```text
-  Baca AGENTS.md, docs/03-architecture/geofencing-and-scan-spec.md, docs/06-modules/attendance-geofencing/, docs/04-technology/design-system.md, dan ATT-TSK-02 di task-backlog.md. Implementasikan GeofenceDistanceCalculator::haversineMeters(), SubmitDailyGpsAttendanceAction (tolak 422 bila jarak > 100 m atau akurasi > 50 m atau sudah absen/izin hari sama), ScanQrAttendanceAction (mandiri: `student` hanya `qr_token` miliknya/`gate_qr_token` & tolak kartu siswa lain 422; `teacher` via `gate_qr_token`/`GTK-{nip}`), DailyAttendanceController, types/modules/attendance.ts, pages/Attendance/DailyCheckIn.vue (Tab GPS + peta radius OSM `divIcon` & Tab Scan Kamera html5-qrcode + Kartu QR Saya), serta DailyGpsAttendanceTest.php.
+  Baca AGENTS.md, docs/03-architecture/geofencing-and-scan-spec.md, docs/06-modules/attendance-geofencing/, docs/04-technology/design-system.md, dan ATT-TSK-02 di task-backlog.md. Implementasikan GeofenceDistanceCalculator::haversineMeters(), SubmitDailyGpsAttendanceAction (tolak HTTP 422 bila jarak > 100 m atau akurasi > 50 m atau sebelum check_out_time; namun bila sudah absen/izin pada tanggal & sesi sama kembalikan status sudah tercatat + flash.info tanpa error 422/duplikasi DB), ScanQrAttendanceAction (mandiri: `student` hanya `qr_token` miliknya/`gate_qr_token` & tolak kartu siswa lain 422; `teacher` via `gate_qr_token`/`GTK-{nip}`), DailyAttendanceController (kirim status check-in/out hari ini untuk AppAlert "Sudah Absen"), types/modules/attendance.ts, pages/Attendance/DailyCheckIn.vue (AppAlert info jika sudah absen + Tab GPS dengan peta radius OSM `divIcon` + Tab Scan Kamera html5-qrcode + Kartu QR Saya), serta DailyGpsAttendanceTest.php.
   ```
 - **Prompt Verify & Cek Browser Otomatis:**
   ```text
@@ -263,7 +263,7 @@ Setiap kali mau mengerjakan 1 Task ID dari [`task-backlog.md`](./task-backlog.md
 - **Branch:** `feature/att-tsk-04-piket-qr-manual` (dari `dev`)
 - **Prompt Kerjakan:**
   ```text
-  Baca AGENTS.md, docs/06-modules/attendance-geofencing/, docs/03-architecture/geofencing-and-scan-spec.md, dan ATT-TSK-04 di task-backlog.md. Implementasikan RecordManualPiketLeaveAction (DB::transaction + AuditLogger + blokir absen GPS pada tanggal sama), PiketAttendanceController (validasi Scan QR Non-HP pakai AcademicReadContract::findStudentByQrToken + anti-duplikasi), pages/Attendance/PiketQr.vue (2 Tab: Scan QR Piket & Form Surat Fisik*), serta PiketAttendanceTest.php.
+  Baca AGENTS.md, docs/06-modules/attendance-geofencing/, docs/03-architecture/geofencing-and-scan-spec.md, dan ATT-TSK-04 di task-backlog.md. Implementasikan RecordManualPiketLeaveAction (DB::transaction + AuditLogger + cegah overwrite check-in/izin pada tanggal sama), PiketAttendanceController (validasi Scan QR siswa aktif mana pun pakai AcademicReadContract::findStudentByQrToken + anti-duplikasi ramah dengan alert/toast info bila sudah tercatat hari itu), pages/Attendance/PiketQr.vue (2 Tab: Scan QR Piket & Form Surat Fisik*), serta PiketAttendanceTest.php.
   ```
 - **Prompt Verify & Cek Browser Otomatis:**
   ```text

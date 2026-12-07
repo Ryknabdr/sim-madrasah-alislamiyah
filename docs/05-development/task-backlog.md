@@ -185,7 +185,7 @@ Dokumen ini memecah pengerjaan **SIM Madrasah Terintegrasi (MA Al-Islamiyah Dana
 - [ ] **`ATT-TSK-02` — Presensi Harian GPS Haversine (`RULE-003`) & Alternatif Scan QR** *(Size: M | Prereq: `ATT-TSK-01`, `ACD-TSK-07`, `CORE-TSK-06`)*
   - **Objective**: Menjalankan validasi geofencing Haversine server-side (`<= 100 m`, akurasi `<= 50 m`) serta tab Scan QR mandiri (`qr_token` milik sendiri/`gate_qr_token` — tolak scan kartu siswa lain) bagi `teacher` & `student`.
   - **Deliverables**: `GeofenceDistanceCalculator::haversineMeters()`, `SubmitDailyGpsAttendanceAction`, `ScanQrAttendanceAction`, `DailyAttendanceController`, `types/modules/attendance.ts`, `pages/Attendance/DailyCheckIn.vue` (Tab GPS + peta radius OSM `divIcon` & Tab kamera `html5-qrcode` + kartu QR saya), `tests/Feature/Attendance/DailyGpsAttendanceTest.php`.
-  - **Validation Gate**: Jarak `<= 100 m` & akurasi `<= 50 m` berhasil simpan; jarak `142 m` atau akurasi buruk ditolak `HTTP 422`; scan QR kartu siswa milik orang lain di mode mandiri ditolak `422`; double check-in pada hari yang sama ditolak bersih; role non-`teacher`/`student` ditolak `HTTP 403`.
+  - **Validation Gate**: Jarak `<= 100 m` & akurasi `<= 50 m` berhasil simpan; jarak `142 m` atau akurasi buruk ditolak `HTTP 422`; scan QR kartu siswa milik orang lain di mode mandiri ditolak `422`; bila sudah tercatat di hari & sesi yang sama (lintas GPS/QR Piket/Surat Fisik*), halaman langsung menampilkan `AppAlert` informatif dan kirim ulang membalas `flash.info` tanpa duplikasi baris DB; role non-`teacher`/`student` ditolak `HTTP 403`.
 
 - [ ] **`ATT-TSK-03` — Halaman Riwayat Kehadiran Pribadi** *(Size: S | Prereq: `ATT-TSK-02`)*
   - **Objective**: Menampilkan ringkasan & log presensi pribadi bagi `teacher` dan `student`.
@@ -193,9 +193,9 @@ Dokumen ini memecah pengerjaan **SIM Madrasah Terintegrasi (MA Al-Islamiyah Dana
   - **Validation Gate**: Pengguna hanya melihat log presensi miliknya sendiri; filter bulan & status berfungsi akurat.
 
 - [ ] **`ATT-TSK-04` — Layanan Piket Guru: Scan QR Non-HP & Input Manual Surat Fisik*** *(Size: M | Prereq: `ATT-TSK-02`)*
-  - **Objective**: Memfasilitasi siswa pondok/non-HP melalui Scan QR di Piket (`qr_piket`) dan pencatatan `Izin*`/`Sakit*` dari surat fisik (`manual_piket`).
-  - **Deliverables**: `RecordManualPiketLeaveAction` (`DB::transaction()` + `AuditLogger::record()` + blokir check-in tanggal sama), `PiketAttendanceController`, `pages/Attendance/PiketQr.vue` (Tab 1 Scan Kamera `html5-qrcode` + daftar scan & Tab 2 Form Surat Fisik* + daftar izin/sakit), `tests/Feature/Attendance/PiketAttendanceTest.php`.
-  - **Validation Gate**: Scan `qr_token` valid tercatat sebagai `qr_piket`; scan ulang siswa sama hari itu ditolak; input surat fisik menulis `audit_logs` & memblokir check-in GPS hari sama; role non-`teacher` ditolak `403`.
+  - **Objective**: Memfasilitasi siswa bebas memilih presensi melalui Scan QR di Piket (`qr_piket`, untuk siswa non-HP maupun yang HP-nya bermasalah) dan pencatatan `Izin*`/`Sakit*` dari surat fisik (`manual_piket`).
+  - **Deliverables**: `RecordManualPiketLeaveAction` (`DB::transaction()` + `AuditLogger::record()` + cegah overwrite check-in pada tanggal sama), `PiketAttendanceController`, `pages/Attendance/PiketQr.vue` (Tab 1 Scan Kamera `html5-qrcode` + daftar scan & Tab 2 Form Surat Fisik* + daftar izin/sakit), `tests/Feature/Attendance/PiketAttendanceTest.php`.
+  - **Validation Gate**: Scan `qr_token` siswa aktif mana pun valid tercatat sebagai `qr_piket`; scan ulang siswa sama pada sesi/hari yang sudah tercatat menampilkan alert info *"Sudah tercatat presensi hari ini"* tanpa insert ganda; input surat fisik menulis `audit_logs` & menampilkan alert status pada siswa; role non-`teacher` ditolak `403`.
 
 - [ ] **`ATT-TSK-05` — Input Presensi Siswa Per Mata Pelajaran** *(Size: M | Prereq: `ATT-TSK-01`, `ACD-TSK-07`)*
   - **Objective**: Memungkinkan Guru mencatat kehadiran per sesi mata pelajaran (`Hadir`, `Izin*`, `Sakit*`, `Alpha`).

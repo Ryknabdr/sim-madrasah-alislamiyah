@@ -16,15 +16,18 @@
 
 ```text
 Pelaku Presensi buka menu "Presensi Masuk / Pulang"
-   ├── Tab 1: GPS Haversine -> Browser kirim latitude, longitude, accuracy_meters -> SubmitGpsAttendanceAction::execute()
-   │     ├── Cek duplikasi (user_id, today, type) & cek status Izin*/Sakit* hari ini -> Tolak 422 jika ada
+   ├── Cek data hari ini: jika check_in / check_out sudah tercatat (GPS / QR Piket / Izin* / Sakit*)
+   │     └── Tampilkan AppAlert informatif di halaman ("Sudah tercatat presensi ... pada pukul {HH:mm} WIB via {metode}") & kunci tombol sesi terkait
+   ├── Tab 1: GPS Haversine -> Browser kirim latitude, longitude, accuracy_meters -> SubmitDailyGpsAttendanceAction::execute()
+   │     ├── Jika (user_id, today, type) sudah ada / berstatus Izin* atau Sakit* -> Jangan tolak error 422; pertahankan record pertama & redirect dengan Flash Info ("Anda sudah tercatat presensi hari ini ...")
    │     ├── Hitung Haversine terhadap settings.school_latitude & school_longitude
    │     ├── distance > radius_meters (100 m) atau accuracy > max_accuracy (50 m)? -> HTTP 422
    │     └── Valid -> Simpan ke daily_attendances (status present/late, distance_meters, accuracy_meters)
    │                -> Redirect dengan Flash Success ("Presensi Masuk dicatat • Jarak {X} m")
    └── Tab 2: Scan Kartu QR -> Tampilkan "Kartu QR Saya" (untuk ditunjukkan di Piket) + pemindai html5-qrcode
          └── Submit ScanQrAttendanceAction (mandiri):
-               ├── Role student: wajib cocok dengan qr_token milik user login sendiri ATAU gate_qr_token madrasah (kartu siswa lain ditolak 422)
+               ├── Role student: wajib cocok dengan qr_token milik user login sendiri ATAU gate_qr_token madrasah (kartu siswa lain tetap ditolak 422)
+               ├── Jika sudah tercatat pada hari & sesi yang sama -> Kembalikan Flash Info informatif tanpa insert ganda
                └── Role teacher: wajib cocok dengan gate_qr_token madrasah (atau GTK-{nip})
 ```
 
@@ -35,11 +38,11 @@ Pelaku Presensi buka menu "Presensi Masuk / Pulang"
 ### A. Scan Kartu QR Siswa (`qr_piket`)
 1. Guru Piket membuka **Scan QR Piket & Surat*** → Tab `1. Scan Kartu QR Siswa (Non-HP)`.
 2. Kamera `html5-qrcode` membaca `qr_token` dari kartu siswa (`< 2 detik`).
-3. `ScanPiketQrAction`:
-   - Panggil `AcademicReadContract::findStudentByQrToken($qrToken)`.
+3. `ScanQrAttendanceAction` (mode piket):
+   - Panggil `AcademicReadContract::findStudentByQrToken($qrToken)` (berlaku untuk seluruh siswa aktif baik bertanda `qr_piket` maupun `mobile_gps`).
    - Tentukan tipe (`check_in` jika belum masuk, atau `check_out` jika sudah jam pulang dan belum pulang).
-   - Cek anti-duplikasi harian; jika sudah tercatat, tampilkan toast peringatan (`Anti-Duplikasi: Siswa sudah tercatat hari ini`).
-   - Jika valid, simpan `method = qr_piket`, `recorded_by = guru_piket.id`.
+   - Cek catatan harian; jika sudah tercatat (via GPS sendiri, scan QR sebelumnya, atau `Izin*`/`Sakit*`), jangan tolak sebagai error — pertahankan record pertama tanpa insert ganda dan tampilkan alert/toast informatif (`"Sudah presensi: {nama} sudah tercatat hari ini pukul {jam} via {metode}"`).
+   - Jika valid dan belum tercatat, simpan `method = qr_piket`, `recorded_by = guru_piket.id`.
 
 ### B. Input Manual Izin* / Sakit* Surat Fisik (`manual_piket`)
 1. Guru Piket membuka Tab `2. Input Manual Izin / Sakit (Surat Fisik*)`.
